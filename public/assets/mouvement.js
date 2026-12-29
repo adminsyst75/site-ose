@@ -50,7 +50,7 @@ if (document.documentElement.classList.contains('anim')) {
       // instants d'arrivée et de départ de la caméra sur chaque étape
       const T = [[0, .04], [.13, .21], [.285, .36], [.435, .51], [.585, .66], [.735, .81], [.885, .92]];
       const zone = i => portrait()
-        ? (i === 0 ? (innerHeight < 720 ? [.04, .63, .92, .31] : [.04, .57, .92, .36]) : i === 6 ? [.03, .36, .94, .5] : [.12, .5, .76, .38])
+        ? (i === 0 ? (innerHeight < 780 ? [.04, .63, .92, .31] : [.04, .57, .92, .36]) : i === 6 ? [.03, .36, .94, .5] : [.12, .5, .76, .38])
         : (i === 0 || i === 6 ? [.46, .13, .5, .8] : [.53, .27, .38, .62]);
       const vue = i => {
         const W = ecran.clientWidth, H = ecran.clientHeight, [zx, zy, zw, zh] = zone(i), [cx, cy, w, h] = cibles[i], k = Math.min(zw * W / w, zh * H / h);
@@ -233,6 +233,21 @@ if (document.documentElement.classList.contains('anim')) {
         vr.style.transform = `rotateX(${mix(68, 0, a)}deg) rotateZ(${mix(-16, 0, a)}deg)`; vr.style.setProperty('--l', part(p, .42, .6));
         texte(et[0], p, 0, .24); texte(et[1], p, .4, .6); texte(et[2], p, .7, 1);
         if (!tourne) { dernier = performance.now(); tourne = requestAnimationFrame(dessiner); }
+      };
+    },
+
+    // Impression : les machines passent une par une sous la lumière
+    salle(sec) {
+      const mo = $$('.modele', sec), et = $$('.etape', sec), n = mo.length;
+      return p => {
+        const d = portrait(), W = innerWidth, pos = doux(part(p, .24, .4)) + doux(part(p, .6, .76));
+        mo.forEach((m, i) => {
+          const k = i - pos, a = Math.abs(k), entre = doux(part(p, -.02 + i * .03, .1 + i * .03));
+          m.style.transform = `translate(-50%,0) translateX(${k * W * (d ? .74 : .3)}px) translateZ(${-a * 420}px) translateY(${(1 - entre) * 90}svh) rotateY(${-k * 32}deg)`;
+          m.style.opacity = d ? 1 - part(a, .5, 1) : k < 0 ? 1 - part(a, .4, .85) : 1 - part(a, 1.1, 1.9); m.style.zIndex = 5 - Math.round(a * 2); m.style.filter = `brightness(${mix(1, .62, Math.min(1, a))})`;
+          m.firstElementChild.style.setProperty('--l', 1 - Math.min(1, a) * 1);
+          texte(et[i], p, [0, .37, .73][i], [.24, .6, 1][i]);
+        });
       };
     },
 
