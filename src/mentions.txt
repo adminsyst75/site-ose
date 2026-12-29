@@ -1,4 +1,4 @@
-La société OSE SOLUTIONS, soucieuse des droits des individus, notamment au regard des traitements automatisés, et dans une volonté de transparence avec ses clients, a mis en place une politique reprenant l’ensemble de ces traitements, des finalités poursuivies par ces derniers ainsi que des moyens d’actions à la disposition des individus afin qu’ils puissent au mieux exercer leurs droits.
+La société OSE SOLUTIONS, soucieuse des droits des individus, notamment au regard des traitements automatisés, et dans une volonté de transparence avec ses clients, a mis en place une politique reprenant l’ensemble de ces traitements, des finalités poursuivies par ces derniers ainsi que des moyens d’action à la disposition des individus afin qu’ils puissent au mieux exercer leurs droits.
 Pour toute information complémentaire sur la protection des données personnelles, nous vous invitons à consulter le site : https://www.cnil.fr/
 La version actuellement en ligne de ces conditions d’utilisation est la seule opposable pendant toute la durée d’utilisation du site et jusqu’à ce qu’une nouvelle version la remplace.
 # Article 1 – Mentions légales
@@ -33,7 +33,7 @@ Une donnée à caractère personnel désigne toute information concernant une pe
 Les informations personnelles pouvant être recueillies sur le site sont principalement utilisées par l’éditeur pour la gestion des relations avec vous, et le cas échéant pour le traitement de vos commandes.
 Les données personnelles collectées sont les suivantes :
 - Nom
-- Adresse mail
+- Adresse e-mail
 - Numéro de téléphone
 - Société et message, et CV pour les candidatures
 Toutes les données envoyées via les formulaires du site OSE SOLUTIONS sont collectées et stockées de manière sécurisée. Le site ne demande ni mot de passe ni donnée bancaire.
@@ -45,7 +45,7 @@ En application de la réglementation applicable aux données à caractère perso
 - Le droit à la limitation du traitement : les utilisateurs peuvent demander à la Plateforme de limiter le traitement des données personnelles conformément aux hypothèses prévues par le RGPD.
 - Le droit de s’opposer au traitement des données : les utilisateurs peuvent s’opposer à ce que leurs données soient traitées conformément aux hypothèses prévues par le RGPD.
 - Le droit à la portabilité : ils peuvent réclamer que la Plateforme leur remette les données personnelles qu’ils lui ont fournies pour les transmettre à une nouvelle Plateforme.
-Vous pouvez exercer ce droit en nous contactant par email, à l’adresse suivante : contact@ose-solutions.fr
+Vous pouvez exercer ce droit en nous contactant par e-mail, à l’adresse suivante : contact@ose-solutions.fr
 Toute demande doit être accompagnée de la photocopie d’un titre d’identité en cours de validité signé et faire mention de l’adresse à laquelle l’éditeur pourra contacter le demandeur. La réponse sera adressée dans le mois suivant la réception de la demande. Ce délai d’un mois peut être prolongé de deux mois si la complexité de la demande et/ou le nombre de demandes l’exigent.
 De plus, et depuis la loi n°2016-1321 du 7 octobre 2016, les personnes qui le souhaitent ont la possibilité d’organiser le sort de leurs données après leur décès. Pour plus d’information sur le sujet, vous pouvez consulter le site Internet de la CNIL : https://www.cnil.fr/
 Les utilisateurs peuvent aussi introduire une réclamation auprès de la CNIL sur le site de la CNIL : https://www.cnil.fr/

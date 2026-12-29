@@ -408,7 +408,7 @@ if (document.documentElement.classList.contains('anim')) {
         g.fillStyle = '#ff9a7a'; ecl = ecl.filter(o => { o.x += o.vx * dt; o.y += o.vy * dt; o.v -= dt * 1.7; if (o.v <= 0) return false; g.globalAlpha = o.v; g.fillRect(o.x, o.y, H * .008, H * .008); return true; }); g.globalAlpha = 1;
         // textes de l'écran
         const T = Math.max(11, H * .04); g.textBaseline = 'top'; g.fillStyle = '#fff'; g.font = `600 ${T}px Outfit, sans-serif`; g.fillText('OSE Solutions', W * .03, H * .04); g.font = `500 ${T * .78}px Outfit, sans-serif`; g.fillStyle = alerte > .3 ? '#ff8d95' : '#5bffb0'; g.fillText(alerte > .3 ? 'Attaque en cours' : 'Protection active', W * .03, H * .04 + T * 1.3);
-        g.textAlign = 'right'; g.fillStyle = '#fff'; g.fillText(`${bloque} bloquée${bloque > 1 ? 's' : ''}`, W * .97, H * .045); g.fillStyle = '#9fc3ea'; g.fillText('Démonstration', W * .97, H * .045 + T * 1.1); g.textAlign = 'left';
+        g.textAlign = 'right'; g.fillStyle = '#fff'; g.fillText(`${bloque} attaque${bloque > 1 ? 's' : ''} bloquée${bloque > 1 ? 's' : ''}`, W * .97, H * .045); g.fillStyle = '#9fc3ea'; g.fillText('Démonstration', W * .97, H * .045 + T * 1.1); g.textAlign = 'left';
       };
       return () => { t0 = dernier = performance.now(); att = []; ecl = []; choc = []; bloque = 0; alerte = 0; if (!tourne) tourne = requestAnimationFrame(image); };
     },

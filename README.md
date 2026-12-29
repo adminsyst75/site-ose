@@ -33,7 +33,7 @@ Les adresses des pages sont les mêmes que sur le site WordPress (`/impression/`
 - [ ] Remplacer les photos et logos de `public/assets/img/` par les fichiers d'origine (mêmes noms, ou adapter `src/pages.mjs`).
 - [ ] Faire valider par OSE : le délai moyen de 3 h 26, l'intervention en 4 h, les « plus de 21 ans », le numéro 01 43 58 12 12, la page vidéosurveillance, l'offre d'emploi, la liste des partenaires.
 - [ ] Photos (`photo-*.webp`) : vérifier le droit d'utiliser les visuels Canon, Sophos et Yealink (kits partenaires des marques), et remplacer la caméra générique par un vrai modèle Dahua ou Hikvision.
-- [ ] Logos à demander aux marques : inherent Partners, Sophos, Dell, Lenovo, Dahua, Ajax, Hikvision (noms écrits en attendant).
+- [ ] Logos à demander aux marques : Inherent Partners, Sophos, Dell, Lenovo, Dahua, Ajax, Hikvision (noms écrits en attendant).
 - [ ] Mentions légales : mettre à jour l'hébergeur (article 1.3) si on quitte OVH, ajouter le directeur de la publication, relire les articles 9, 11 et 12 sur la publicité.
 - [ ] Vérifier où sont hébergés les emails @ose-solutions.fr avant de modifier le domaine ou de résilier l'hébergement.
 - [ ] Exporter les messages et candidatures stockés dans WordPress.
