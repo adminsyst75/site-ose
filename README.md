@@ -18,10 +18,12 @@ Site statique : HTML, CSS et un peu de JavaScript. Pas de WordPress, pas de base
 
 Les animations se coupent toutes seules chez les visiteurs qui ont demandé moins d'animations dans leur système. Sur Mac : Réglages > Accessibilité > Affichage > Réduire les animations. Le site reste alors complet, en version fixe.
 
-## Mettre en ligne avec Cloudflare Pages
+Ces visiteurs voient un bouton « Activer les animations » pour les lancer quand même.
+
+## Mettre en ligne avec Cloudflare
 1. Envoyer ce dossier dans un dépôt GitHub.
-2. Dans Cloudflare Pages, créer un projet relié à ce dépôt.
-3. Commande de build : `node build.mjs`. Dossier de sortie : `public`.
+2. Dans Cloudflare (Workers & Pages), créer un projet relié à ce dépôt.
+3. Commande de build : `node build.mjs`. Le dossier mis en ligne (`public`) et la page 404 sont réglés dans `wrangler.jsonc`.
 4. Tester sur l'adresse provisoire avant de toucher au nom de domaine.
 
 Les adresses des pages sont les mêmes que sur le site WordPress (`/impression/`, `/contact/`, etc.).
@@ -29,7 +31,9 @@ Les adresses des pages sont les mêmes que sur le site WordPress (`/impression/`
 ## À faire avant la mise en ligne
 - [ ] Relier les formulaires : compléter `ENVOI` en haut de `src/app.js`. Tant que c'est vide, rien n'est envoyé.
 - [ ] Remplacer les photos et logos de `public/assets/img/` par les fichiers d'origine (mêmes noms, ou adapter `src/pages.mjs`).
-- [ ] Faire valider par OSE : le délai moyen de 3 h 26, l'intervention en 4 h, les « plus de 15 ans », l'offre d'emploi, la liste des partenaires.
+- [ ] Faire valider par OSE : le délai moyen de 3 h 26, l'intervention en 4 h, les « plus de 21 ans », le numéro 01 43 58 12 12, la page vidéosurveillance, l'offre d'emploi, la liste des partenaires.
+- [ ] Photos (`photo-*.webp`) : vérifier le droit d'utiliser les visuels Canon, Sophos et Yealink (kits partenaires des marques), et remplacer la caméra générique par un vrai modèle Dahua ou Hikvision.
+- [ ] Logos à demander aux marques : inherent Partners, Sophos, Dell, Lenovo, Dahua, Ajax, Hikvision (noms écrits en attendant).
 - [ ] Mentions légales : mettre à jour l'hébergeur (article 1.3) si on quitte OVH, ajouter le directeur de la publication, relire les articles 9, 11 et 12 sur la publicité.
 - [ ] Vérifier où sont hébergés les emails @ose-solutions.fr avant de modifier le domaine ou de résilier l'hébergement.
 - [ ] Exporter les messages et candidatures stockés dans WordPress.

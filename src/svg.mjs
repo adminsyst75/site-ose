@@ -63,11 +63,22 @@ ${ico('mobile','<rect x="13" y="4" width="22" height="40" rx="5"/><path d="M22 3
 ${ico('combine','<path d="M9 6h8l4 11-6 4c2 5 6 10 12 12l4-6 11 4v8c0 3-3 4-5 4C20 41 7 26 5 11c0-3 2-5 4-5z"/>')}
 ${ico('nuage','<path d="M14 38a9 9 0 0 1-1-18 12 12 0 0 1 23-1 10 10 0 0 1-1 19z"/>')}
 ${ico('bureau','<path d="M8 43V9q0-4 4-4h14q4 0 4 4v34M30 20h6q4 0 4 4v19M4 43h40M16 15h6M16 24h6M16 33h6"/>')}
+${ico('camera','<path d="M6 14 34 7l4 12-28 8z"/><path d="M18 25v9M10 41h16M18 34v7M38 12l5-1"/>')}
+${ico('disque','<ellipse cx="24" cy="11" rx="16" ry="6"/><path d="M8 11v13c0 3 7 6 16 6s16-3 16-6V11M8 24v13c0 3 7 6 16 6s16-3 16-6V24"/>')}
+${ico('mur','<path d="M6 9h36v30H6zM6 19h36M6 29h36M18 9v10M30 9v10M24 19v10M18 29v10M30 29v10"/>')}
+${ico('cable','<path d="M8 6v10a8 8 0 0 0 8 8h16a8 8 0 0 1 8 8v10M4 6h8M36 42h8"/>')}
+${ico('alarme','<path d="M12 34V22a12 12 0 0 1 24 0v12M7 34h34M20 41h8M24 5v3"/>')}
+<symbol id="o-camera" viewBox="0 0 200 200">
+ <rect x="90" y="96" width="22" height="92" fill="#d5e4f5"/><rect x="101" y="96" width="11" height="92" fill="#9fbee0"/><rect x="60" y="180" width="82" height="14" rx="7" fill="#0b2750"/><circle cx="101" cy="102" r="17" fill="#0b2750"/>
+ <g class="a-tete" transform="rotate(-9 100 80)"><rect x="34" y="42" width="138" height="62" rx="16" fill="#fff"/><path d="M34 84h138v4a16 16 0 0 1-16 16H50a16 16 0 0 1-16-16z" fill="#d5e4f5"/><path d="M22 40q0-10 10-10h138q12 0 12 12v6H22z" fill="#9fbee0"/><rect x="146" y="58" width="16" height="8" rx="4" fill="var(--ac)"/>
+ <rect x="16" y="46" width="42" height="54" rx="12" fill="#0b2750"/><circle cx="37" cy="73" r="18" fill="var(--ac)"/><circle cx="37" cy="73" r="11" fill="#0b2750"/><circle cx="33" cy="68" r="4" fill="#fff"/><circle cx="130" cy="62" r="4" fill="#ff7387" class="led"/></g>
+</symbol>
 </svg>`;
 export const use=(id,vb='0 0 200 200',c='')=>`<svg viewBox="${vb}" class="${c}" aria-hidden="true"><use href="#${id}"/></svg>`;
 export const icone=id=>`<svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 export const lettre=k=>{const g=(l,p)=>`<g stroke="${l==k?'#164785':'#b9cbe0'}">${p}</g>`;const all=[['O',O],['S',S],['E',EE]].sort((a,b)=>(a[0]==k)-(b[0]==k));
  return `<svg viewBox="268 0 558 650" aria-hidden="true"><g fill="none" stroke-width="36" stroke-linecap="round">${all.map(a=>g(...a)).join('')}</g></svg>`};
+export const LEDS=[[0.4765, 0.5588], [0.5608, 0.563], [0.5118, 0.5126], [0.5804, 0.5168], [0.4412, 0.521], [0.6392, 0.5546], [0.6765, 0.6176], [0.6176, 0.6261], [0.6902, 0.6891], [0.6314, 0.7059], [0.6745, 0.7563], [0.602, 0.7731], [0.6373, 0.8319], [0.5745, 0.8655], [0.5314, 0.8109], [0.5039, 0.8739], [0.4569, 0.7941], [0.4314, 0.8634], [0.3961, 0.7521], [0.3745, 0.8151], [0.3353, 0.7521], [0.3824, 0.6744], [0.3255, 0.6807], [0.3412, 0.6155], [0.4098, 0.6008], [0.3843, 0.5546]];
 const dedans=id=>defs.match(new RegExp(`<symbol id="${id}"[^>]*>([\\s\\S]*?)</symbol>`))[1];
 // Le « monde » de l'accueil : la caméra (src/mouvement.js) se déplace dedans en changeant le viewBox.
 export const monde=L=>{
@@ -76,13 +87,21 @@ export const monde=L=>{
   ['informatique','Informatique','inf','M805 455H1075','o-serveur',968,352,814,425],
   ['dematerialisation','Dématérialisation','dem','M367 630H335a45 45 0 0 0 0 90H880','o-dossier',770,612,440,690]];
  const feuille=i=>`<g class="tirage"><rect x="-24" y="-34" width="48" height="68" rx="2.500" fill="#fff"/><rect x="-17" y="-26" width="${[18,34,24][i]}" height="${[7,18,7][i]}" rx="2" fill="#164785"/><path d="M-15 ${[-10,2,-10][i]}h30M-15 ${[-2,10,-2][i]}h30M-15 ${[6,18,6][i]}h${[18,22,30][i]}" stroke="#9fbee0" stroke-width="3" stroke-linecap="round"/></g>`;
- return `<svg class="monde" viewBox="250 -4 940 834" role="group" aria-label="Le logo OSE relié à ses quatre métiers">
+ return `<svg class="monde" viewBox="250 -52 940 882" role="group" aria-label="Le logo OSE relié à ses cinq métiers">
  ${[['imp',105,820],['tel',280,700],['inf',455,820],['dem',720,340]].map(r=>`<path class="rallonge" d="M-3000 ${r[1]}H${r[2]}"/>`).join('')}
  ${c.map(x=>`<path class="cable" data-m="${x[2]}" pathLength="1" d="${x[3]}" stroke="var(--${x[2]})"/>`).join('')}
  <g class="mark" fill="none" stroke="#fff" stroke-width="36" stroke-linecap="round">${trace(O+S+EE)}</g>
  ${c.map(x=>`<path class="flux" d="${x[3]}"/>`).join('')}
  <g class="ondes" fill="none" stroke="#0b2039" stroke-width="5" stroke-linecap="round"><path d="M766 262a46 46 0 0 1 0-62"/><path d="M750 278a70 70 0 0 1 0-94"/><path d="M734 294a94 94 0 0 1 0-126"/></g>
  ${c.map(x=>`<a href="${L(x[0])}" class="${x[2]}" aria-label="${x[1]}"><g class="obj"><g transform="translate(${x[5]} ${x[6]}) scale(1.03)">${dedans(x[4])}</g></g><text x="${x[7]}" y="${x[8]}">${x[1]}</text></a>`).join('')}
+ <a href="${L('videosurveillance')}" class="vid" aria-label="Vidéosurveillance"><g class="obj oeil"><circle cx="439" cy="168" r="112" fill="#0b2750"/><circle cx="439" cy="168" r="92" fill="none" stroke="var(--vid)" stroke-width="13"/><g class="a-pupille"><circle cx="439" cy="168" r="60" fill="#2a5796"/><circle cx="439" cy="168" r="44" fill="#164785"/><circle cx="439" cy="168" r="27" fill="#0b2750"/><circle cx="419" cy="145" r="13" fill="#fff"/><circle cx="462" cy="190" r="5" fill="#9fbee0"/></g></g><text x="439" y="-24" text-anchor="middle">Vidéosurveillance</text></a>
+ <g class="oring" fill="none" stroke="#fff" stroke-width="36">${O}</g>
+ <g class="reel" data-i="0"><image href="@/img/photo-canon.webp" x="990" y="-10" width="162" height="230"/></g>
+ <g class="reel" data-i="1"><image href="@/img/photo-yealink.webp" x="735" y="215" width="290" height="137"/></g>
+ <g class="reel" data-i="2"><image href="@/img/photo-sophos.webp" x="901" y="426" width="340" height="58"/></g>
+ <g class="reel" data-i="4"><image href="@/img/photo-camera.webp" x="270.700" y="-47.600" width="330" height="308"/><g class="yeux">${LEDS.map(l=>`<circle cx="${(270.7+l[0]*330).toFixed(1)}" cy="${(-47.6+l[1]*308).toFixed(1)}" r="13" fill="url(#rouge)"/>`).join('')}</g></g>
+ <defs><radialGradient id="rouge"><stop offset="0" stop-color="#ffd9d2"/><stop offset=".22" stop-color="#ff3a2e"/><stop offset=".55" stop-color="#e00f1a" stop-opacity=".45"/><stop offset="1" stop-color="#c00010" stop-opacity="0"/></radialGradient></defs>
+ <g class="viseur" fill="none" stroke="#ff4438" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M236 0v-45h45M597-45h45v45M642 236v45h-45M281 281h-45v-45"/><circle cx="262" cy="-18" r="9" fill="#d5304b" stroke="none" class="led"/></g>
  <g class="tirages" aria-hidden="true">${[0,1,2].map(feuille).join('')}</g>
  </svg>`};
 // Scènes des pages métier
@@ -90,6 +109,19 @@ export const plan=`<svg class="feuille" viewBox="0 0 210 297" aria-hidden="true"
 <g class="c0"><rect x="22" y="24" width="46" height="16" rx="3" fill="#ff7387"/><path d="M22 74h110M22 100h166M22 114h166M22 128h150M22 154h166M22 168h166M22 182h90M22 222h60" stroke="#9fbee0" stroke-width="6" stroke-linecap="round"/><path d="M130 254c8-18 14-18 12 0s10-14 18-8 10 4 18-2" fill="none" stroke="#164785" stroke-width="4" stroke-linecap="round"/></g>
 <g class="c1"><rect width="210" height="150" fill="#ff7387"/><circle cx="150" cy="74" r="44" fill="#ffc845"/><path d="M0 150 60 78l44 48 28-30 78 54z" fill="#164785"/><rect x="18" y="172" width="120" height="16" rx="4" fill="#0b2039"/><path d="M20 210h78M20 224h78M20 238h60M116 210h74M116 224h74M116 238h50" stroke="#9fbee0" stroke-width="6" stroke-linecap="round"/></g>
 <g class="c2" fill="none" stroke="#164785" stroke-linecap="square"><path d="M20 24h170v196H20z" stroke-width="4.500"/><path d="M20 104h62M106 104h84M96 24v44M96 92v12M126 104v52M126 180v40M20 160h44M88 160h38" stroke-width="3.500"/><path d="M82 104a24 24 0 0 1 24-24M126 156a24 24 0 0 1 24 24M64 160a24 24 0 0 0 24 24" stroke-width="1"/><path d="M34 38h34v22H34zM150 36h28v44h-28zM34 176h20v30H34zM146 196h34v12h-34z" stroke-width="1.200"/><path d="M20 234h170M20 230v8M96 230v8M190 230v8" stroke-width="1"/><path d="M20 256h70v22H20zM120 262h70M120 272h50" stroke-width="1.500"/></g></svg>`;
+// La baie : les câbles arrivent en faisceau, se séparent et se branchent un par un
+const CC=['#ff7387','#ffc845','#63c5ff','#5bd8ac','#b9a2ff','#fff','#ffc845','#63c5ff'];
+export const baie=`<svg class="baie" viewBox="0 0 1200 600" aria-hidden="true"><g class="armoire"><rect x="800" y="14" width="330" height="572" rx="16" fill="#0b2039"/><rect x="822" y="36" width="286" height="528" rx="6" fill="#123a70"/><path d="M836 50v500M1094 50v500" stroke="#9fbee0" stroke-width="8" stroke-dasharray="3 11"/></g>
+${CC.map((k,i)=>`<g class="tiroirs"><rect x="850" y="${52+i*62}" width="230" height="50" rx="6" fill="#fff"/><rect x="850" y="${88+i*62}" width="230" height="14" rx="6" fill="#d5e4f5"/><rect x="862" y="${64+i*62}" width="28" height="24" rx="4" fill="#0b2039"/><path d="M912 ${70+i*62}h${[70,40,84,54,70,34,60,84][i]}M912 ${82+i*62}h${[40,60,30,74,34,60,40,30][i]}" stroke="#9fbee0" stroke-width="6" stroke-linecap="round"/><circle class="temoin" cx="1058" cy="${76+i*62}" r="8" fill="#9fbee0"/></g>`).join('')}
+<g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">${CC.map((k,i)=>`<path class="fil" pathLength="1" d="M-60 ${-12+i*15}H${706-i*18}q22 0 22 22V${54+i*62}q0 22 22 22H872" stroke="${k}"/>`).join('')}</g></svg>`;
+// Vidéosurveillance : la même cour, éteinte puis éclairée par le faisceau de la caméra
+const cour=`<rect x="380" y="150" width="440" height="410" fill="#fff"/><rect x="380" y="150" width="440" height="30" fill="#9fbee0"/><g fill="#164785"><rect x="420" y="220" width="86" height="66" rx="4"/><rect x="694" y="220" width="86" height="66" rx="4"/><rect x="420" y="330" width="86" height="66" rx="4"/><rect x="694" y="330" width="86" height="66" rx="4"/></g><rect x="536" y="380" width="128" height="180" fill="#ffc845"/><path d="M600 380v180" stroke="#0b2039" stroke-width="5"/><circle cx="586" cy="474" r="6" fill="#0b2039"/><circle cx="614" cy="474" r="6" fill="#0b2039"/>
+<path d="M30 520q0-30 30-34l34-54q10-16 30-16h90q20 0 32 16l38 54q30 6 30 36v22H30z" fill="#ff7387"/><path d="m116 484 24-40q4-6 12-6h22v46zM188 438h24q8 0 12 6l24 40h-60z" fill="#d5e4f5"/><circle cx="96" cy="544" r="28" fill="#0b2039"/><circle cx="256" cy="544" r="28" fill="#0b2039"/><circle cx="96" cy="544" r="11" fill="#d5e4f5"/><circle cx="256" cy="544" r="11" fill="#d5e4f5"/>
+<g><rect x="900" y="462" width="104" height="104" fill="#ffc845"/><rect x="1010" y="462" width="104" height="104" fill="#5bd8ac"/><rect x="952" y="352" width="104" height="104" fill="#63c5ff"/><path d="M952 462v104M1062 462v104M1004 352v104" stroke="#0b2039" stroke-width="5" opacity=".35"/></g>
+<rect x="-600" y="566" width="2400" height="300" fill="#2a5796"/><path d="M20 610h290M900 610h230" stroke="#fff" stroke-width="7" stroke-dasharray="40 26"/>`;
+export const ronde=`<svg class="ronde" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><g id="cour">${cour}</g><clipPath id="faisceau"><polygon points="600,96 0,700 300,700"/></clipPath></defs><use href="#cour" opacity=".1"/><g clip-path="url(#faisceau)"><rect x="-600" y="0" width="2400" height="900" fill="#b9a2ff" opacity=".3"/><use href="#cour"/></g>
+<g class="cadreur" fill="none" stroke="#b9a2ff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M-170-60v-40h40M130-100h40v40M170 60v40h-40M-130 100h-40V60"/></g>
+<g class="oeilcam"><rect x="586" y="34" width="28" height="40" fill="#9fbee0"/><rect x="548" y="22" width="104" height="18" rx="9" fill="#d5e4f5"/><g class="tourne"><rect x="566" y="64" width="68" height="66" rx="18" fill="#fff"/><rect x="574" y="104" width="52" height="34" rx="12" fill="#0b2039"/><circle cx="600" cy="124" r="10" fill="#b9a2ff"/><circle cx="600" cy="80" r="5" fill="#ff7387" class="led"/></g></g></svg>`;
 export const cuivre2=`<svg class="fils" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke-linecap="round">
 ${[0,1,2,3,4].map(i=>`<path class="cu" pathLength="1" d="M-40 ${60+i*22}C200 ${60+i*22} 260 ${148-i*22} 480 ${148-i*22}S800 ${60+i*22} 940 ${60+i*22}S1120 ${148-i*22} 1260 ${148-i*22}" stroke="${i%2?'#c9763d':'#e09a63'}" stroke-width="13"/>`).join('')}
 ${[0,1,2].map(i=>`<path class="fi" pathLength="1" d="M-40 ${262+i*50}H420a40 40 0 0 ${i%2?1:0} 40 ${i%2?25:-25}V${262+i*50+(i%2?25:-25)}H1260" stroke="${['#ffc845','#fff','#ffc845'][i]}" stroke-width="16"/><path class="lu" d="M-40 ${262+i*50}H420a40 40 0 0 ${i%2?1:0} 40 ${i%2?25:-25}V${262+i*50+(i%2?25:-25)}H1260" stroke="#0b2750" stroke-width="5"/>`).join('')}</g></svg>`;

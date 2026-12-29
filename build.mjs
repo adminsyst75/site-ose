@@ -7,9 +7,9 @@ const SITE='https://www.ose-solutions.fr',an=new Date().getFullYear();
 const logo=h=>`<a class="logo" href="${h}" aria-label="OSE Solutions, accueil"><svg viewBox="0 0 558 650" aria-hidden="true"><use href="#marque"/></svg><svg viewBox="0 0 775 108" aria-hidden="true"><use href="#mot"/></svg></a>`;
 const g=s=>pages.find(p=>p.slug==s);
 const lien=(L,p,ici)=>`<a class="${p.cls||'simple'}" href="${L(p.slug)}" data-lien="${p.slug}"${p.slug==ici?' aria-current="page"':''}>${p.nom}</a>`;
-const haut=(L,ici)=>`<a class="skip" href="#contenu">Aller au contenu</a>${defs}<header class="haut"><div class="cadre">${logo(L(''))}<button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button><nav class="menu" id="menu" aria-label="Navigation principale">${['impression','telecom','informatique','dematerialisation','qui-sommes-nous','recrutement'].map(s=>lien(L,g(s),ici)).join('')}<a class="btn" href="${L('contact')}">Contact</a></nav></div></header>`;
-const bas=L=>`<footer><div class="cadre"><div class="cols"><div>${logo(L(''))}</div><nav aria-label="Solutions"><h2>Solutions</h2><ul>${['impression','telecom','informatique','dematerialisation'].map(s=>`<li><a href="${L(s)}">${g(s).nom}</a></li>`).join('')}</ul></nav><nav aria-label="Entreprise"><h2>Entreprise</h2><ul>${['qui-sommes-nous','recrutement','contact','mentions-legales'].map(s=>`<li><a href="${L(s)}">${g(s).nom}</a></li>`).join('')}</ul></nav><div><h2>Nous joindre</h2><address><a href="tel:+33173275260">${TEL}</a><br><a href="mailto:${MAIL}">${MAIL}</a><br>114-116 avenue Gabriel Péri<br>93400 Saint-Ouen</address></div></div><p class="bas">© ${an} OSE Solutions</p></div></footer>`;
-const ld=JSON.stringify({'@context':'https://schema.org','@type':'LocalBusiness',name:'OSE Solutions',url:SITE+'/',telephone:'+33173275260',email:MAIL,address:{'@type':'PostalAddress',streetAddress:'114-116 avenue Gabriel Péri',postalCode:'93400',addressLocality:'Saint-Ouen',addressCountry:'FR'}});
+const haut=(L,ici)=>`<a class="skip" href="#contenu">Aller au contenu</a>${defs}<header class="haut"><div class="cadre">${logo(L(''))}<button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button><nav class="menu" id="menu" aria-label="Navigation principale">${['impression','telecom','informatique','dematerialisation','videosurveillance','qui-sommes-nous','recrutement'].map(s=>lien(L,g(s),ici)).join('')}<a class="btn" href="${L('contact')}">Contact</a></nav></div></header>`;
+const bas=L=>`<footer><div class="cadre"><div class="cols"><div>${logo(L(''))}</div><nav aria-label="Solutions"><h2>Solutions</h2><ul>${['impression','telecom','informatique','dematerialisation','videosurveillance'].map(s=>`<li><a href="${L(s)}">${g(s).nom}</a></li>`).join('')}</ul></nav><nav aria-label="Entreprise"><h2>Entreprise</h2><ul>${['qui-sommes-nous','recrutement','contact','mentions-legales'].map(s=>`<li><a href="${L(s)}">${g(s).nom}</a></li>`).join('')}</ul></nav><div><h2>Nous joindre</h2><address><a href="tel:+33143581212">${TEL}</a><br><a href="mailto:${MAIL}">${MAIL}</a><br>114-116 avenue Gabriel Péri<br>93400 Saint-Ouen</address></div></div><p class="bas">© ${an} OSE Solutions</p></div></footer>`;
+const ld=JSON.stringify({'@context':'https://schema.org','@type':'LocalBusiness',name:'OSE Solutions',url:SITE+'/',telephone:'+33143581212',email:MAIL,address:{'@type':'PostalAddress',streetAddress:'114-116 avenue Gabriel Péri',postalCode:'93400',addressLocality:'Saint-Ouen',addressCountry:'FR'}});
 const ecrire=(f,t)=>{mkdirSync(f.replace(/\/[^/]*$/,''),{recursive:true});writeFileSync(f,t)};
 const typo=h=>h.replace(/>[^<]+/g,t=>t.replace(/ ([:;?!»%€])/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/(\d) (h|k€)(?= |$|\.|,)/g,'$1\u00a0$2'));
 const doc=(b,p,L,corps,url,plus='')=>`<!DOCTYPE html>
@@ -25,12 +25,13 @@ ${url?`<link rel="canonical" href="${url}">
 <link rel="icon" href="${b}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${b}assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${b}assets/style.css">
-<script>if(matchMedia('(prefers-reduced-motion:no-preference) and (min-height:480px)').matches)document.documentElement.classList.add('anim')</script>
+<script>{let f;try{f=localStorage.anim}catch{}const d=document.documentElement,r=matchMedia('(prefers-reduced-motion:reduce)').matches;if(innerHeight>=460&&(!r||f==='1'))d.classList.add('anim');if(r&&f!=='1')d.classList.add('calme')}</script>
 ${plus}</head>
 <body>
 ${haut(L,p.slug)}
 <main id="contenu">${typo(corps.replaceAll('@/',b+'assets/'))}</main>
 ${bas(L)}
+<button class="activer" type="button">Activer les animations</button>
 <script src="${b}assets/app.js" defer></script>
 <script src="${b}assets/mouvement.js" defer></script>
 </body>
@@ -52,7 +53,7 @@ if(process.argv.includes('--apercu')){
   rmSync('apercu',{recursive:true,force:true});cpSync('public/assets','apercu/assets',{recursive:true});
   const id=s=>s||'accueil',L=s=>'#'+id(s),h=pages[0];
   const corps=pages.map(p=>`<div data-page="${id(p.slug)}" data-titre="${p.titre}"${p.slug?' hidden':''}>${p.corps(L)}</div>`).join('');
-  let t=doc('./',{...h,titre:'Site OSE Solutions'},L,corps,'','<meta name="claude:search" content="Site vitrine complet d’OSE Solutions, entreprise de bureautique à Saint-Ouen : accueil, impression, télécom, informatique, dématérialisation, équipe, recrutement, contact et mentions légales. Un grand logo blanc sur fond bleu relie par des câbles colorés un copieur, un téléphone, un serveur et un dossier. En défilant, une caméra suit ces câbles jusqu’à chaque appareil, avec des scènes animées sur chaque page. On navigue par le menu, on essaie une recherche de documents et on remplit un formulaire.">\n');
+  let t=doc('./',{...h,titre:'Site OSE Solutions'},L,corps,'','<meta name="claude:search" content="Site vitrine complet d’OSE Solutions, entreprise de bureautique à Saint-Ouen : accueil, impression, télécom, informatique, dématérialisation, vidéosurveillance, équipe, recrutement, contact et mentions légales. Un grand logo blanc sur fond bleu relie par des câbles colorés un copieur, un téléphone, un serveur et un dossier. En défilant, une caméra suit ces câbles jusqu’à chaque appareil, avec des scènes animées sur chaque page. On navigue par le menu, on essaie une recherche de documents et on remplit un formulaire.">\n');
   const vue=`<script>{const w=()=>{const k=location.hash.slice(1),ps=[...document.querySelectorAll('[data-page]')];if(k==='contenu')return;const p=ps.find(x=>x.dataset.page===k)||ps[0];ps.forEach(x=>x.hidden=x!==p);document.querySelectorAll('.menu [data-lien]').forEach(a=>a.dataset.lien===p.dataset.page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo({top:0,behavior:'instant'});dispatchEvent(new Event('page'))};addEventListener('hashchange',()=>{if(document.startViewTransition&&document.documentElement.classList.contains('anim')){const t=document.startViewTransition(w);for(const k of['ready','finished','updateCallbackDone'])t[k].catch(()=>{})}else w()});w()}</script>`;
   t=t.replace('</body>',vue+readFileSync('/home/claude/hot.html','utf8')+'\n</body>');
   ecrire('apercu/index.html',t);

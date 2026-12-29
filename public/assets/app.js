@@ -12,6 +12,9 @@
   menu.addEventListener('click', e => { if (e.target.closest('a')) basculer(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('ouvert')) { basculer(false); burger.focus(); } });
 
+  // Visiteur dont l'ordinateur coupe les animations : il peut les lancer lui-même
+  $('.activer').addEventListener('click', () => { try { localStorage.anim = '1'; } catch { } location.reload(); });
+
   // Avis clients
   const avis = $('.avis');
   if (avis) {
@@ -75,13 +78,13 @@
       faux.focus(); return;
     }
     const url = ENVOI[f.dataset.form];
-    if (!url) { dire('L’envoi en ligne n’est pas encore activé. Appelez-nous au 01 73 27 52 60 ou écrivez à contact@ose-solutions.fr.'); return; }
+    if (!url) { dire('L’envoi en ligne n’est pas encore activé. Appelez-nous au 01 43 58 12 12 ou écrivez à contact@ose-solutions.fr.'); return; }
     const b = $('button', f); b.disabled = true;
     try {
       const r = await fetch(url, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
       if (!r.ok) throw 0;
       f.reset(); dire('Message envoyé. Nous vous répondrons dans les meilleurs délais.', true);
-    } catch { dire('Le message n’est pas parti. Réessayez, ou appelez-nous au 01 73 27 52 60.'); }
+    } catch { dire('Le message n’est pas parti. Réessayez, ou appelez-nous au 01 43 58 12 12.'); }
     b.disabled = false;
   }));
 }

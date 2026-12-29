@@ -1,0 +1,9 @@
+{
+  // Réglages de mise en ligne Cloudflare
+  "name": "site-ose",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}
