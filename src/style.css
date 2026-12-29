@@ -135,10 +135,21 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
 .fleches button{width:52px;height:52px;border-radius:50%;border:2px solid var(--encre);background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
 .fleches button:hover{background:var(--encre);color:#fff}
 
+/* Avis Google */
+.google{background:var(--tel)}
+.google .cadre{display:grid;gap:clamp(20px,5vw,80px);align-items:center}
+@media(min-width:820px){.google .cadre{grid-template-columns:auto minmax(0,1fr)}}
+.note-google{display:flex;align-items:baseline;gap:14px;font:600 24px/1 var(--titre);white-space:nowrap}
+.note-google strong{font-size:clamp(124px,21vw,300px);line-height:.8;letter-spacing:-.015em}
+.etoiles{position:relative;width:min(330px,80%)}
+.etoiles svg{width:100%}.etoiles .vides{fill:rgba(11,32,57,.2)}
+.etoiles .pleines{position:absolute;inset:0;fill:var(--encre);clip-path:inset(0 calc(100% - 98%*var(--p,1)) 0 0)}
+
 /* Partenaires */
 .logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(40%,150px),1fr));gap:36px 28px;align-items:center;justify-items:center}
 .logos span{font:600 clamp(21px,2vw,27px)/1.1 var(--titre);text-align:center;letter-spacing:-.01em}
-.logos img{width:auto;max-width:128px;max-height:64px;object-fit:contain}
+.logos img{width:100%;max-width:138px;height:64px;object-fit:contain}
+.logos img:is([src*=ajax],[src*=sharp],[src*=canon],[src*=yealink],[src*=jabra]){max-width:124px}
 .logos.peu{grid-template-columns:repeat(auto-fit,minmax(min(40%,130px),min(44%,170px)))}
 @media(min-width:1000px){.logos:not(.peu){grid-template-columns:repeat(6,1fr)}}
 [class=bande]+[class=bande]{padding-top:0}

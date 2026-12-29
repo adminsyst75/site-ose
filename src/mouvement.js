@@ -419,6 +419,7 @@ if (document.documentElement.classList.contains('anim')) {
       let t0 = 0, tourne = 0, nx = 0, ny = 0, mx = innerWidth / 2, my = innerHeight / 2, vu = 0, ra = 0;
       const image = t => {
         if (!visible(sec)) { tourne = 0; return; } tourne = requestAnimationFrame(image);
+        if (scrollY > innerHeight * .35 && t - t0 < 3200) t0 -= 90; // le visiteur défile déjà : elle se range plus vite
         const e = (t - t0) / 1000, W = innerWidth, H = innerHeight, d = W < 1000, vol = doux(borne((e - 2) / 1.15));
         const k0 = Math.min(W * .94 / 900, (H - 90) / 840) * (1 + .1 * (1 - borne(e / 2))), k1 = (d ? 118 : Math.min(250, W * .19)) / 900, k = Math.exp(mix(Math.log(k0), Math.log(k1), vol));
         const x = mix((W - 900 * k0) / 2, d ? 8 : 18, vol), y = mix(70, d ? 82 : 76, vol) - (1 - borne(e / .7)) ** 3 * 60;
@@ -448,7 +449,7 @@ if (document.documentElement.classList.contains('anim')) {
   addEventListener('page', arriver); arriver();
 
   const liste = $$('[data-scene]').map(el => ({ el, jouer: scenes[el.dataset.scene](el), p: -1 }));
-  const vues = $$('[data-p]').map(el => ({ el, p: -1 }));
+  const vues = $$('[data-p]').map(el => { const n = $('[data-compte]', el); return { el, p: -1, n, max: n ? parseFloat(n.dataset.compte.replace(',', '.')) : 0 }; });
   const noirs = $$('.noir');
   const lignes = $$('[data-lignes] li');
   let enCours = 0, avant = 0;
@@ -467,7 +468,7 @@ if (document.documentElement.classList.contains('anim')) {
     }
     for (const v of vues) {
       const r = v.el.getBoundingClientRect(); if (!r.height) { v.p = -1; continue; }
-      suivre(v, borne((H * .98 - r.top) / Math.min(H * .55, r.height + H * .25)), p => v.el.style.setProperty('--p', p.toFixed(4)));
+      suivre(v, borne((H * .98 - r.top) / Math.min(H * .55, r.height + H * .25)), p => { v.el.style.setProperty('--p', p.toFixed(4)); if (v.n) v.n.textContent = (v.max * (1 - (1 - p) ** 2)).toFixed(1).replace('.', ','); });
     }
     for (const l of lignes) { const r = l.getBoundingClientRect(); if (r.height) l.style.setProperty('--v', borne((H * .82 - r.top) / (H * .22)).toFixed(3)); }
     $('.haut').classList.toggle('sombre', noirs.some(n => { const r = n.getBoundingClientRect(); return r.height && r.top < 80 && r.bottom > 40; }));
